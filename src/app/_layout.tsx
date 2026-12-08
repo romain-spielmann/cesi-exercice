@@ -15,10 +15,10 @@ function RootStack() {
         contentStyle: { backgroundColor: colors.background },
       }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="recipe/[id]" />
+      <Stack.Screen name="recipe/[id]" options={{ title: 'Recette' }} />
       <Stack.Screen
         name="nouvelle"
-        options={{ presentation: 'fullScreenModal', headerShown: false }}
+        options={{ presentation: 'modal', headerShown: false }}
       />
     </Stack>
   );

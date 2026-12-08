@@ -9,18 +9,30 @@ import type { Recipe } from '@/data/recipes';
 export default function RecipeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const colors = useColors();
+  const [error, setError] = useState<string | null>(null);
   const [recipe, setRecipe] = useState<Recipe | null>(null);
 
   useEffect(() => {
     let ignore = false;
-    fetchRecipe(id).then((data) => {
-      if (!ignore) setRecipe(data);
-    });
+    fetchRecipe(id)
+      .then((data) => {
+        if (!ignore) setRecipe(data);
+      })
+      .catch((e: Error) => {
+        if (!ignore) setError(e.message || 'Une erreur est survenue');
+      });
     return () => {
       ignore = true;
     };
   }, [id]);
 
+  if (error) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.error}>{error}</Text>
+      </View>
+    );
+  }
   if (!recipe) {
     return (
       <View style={styles.center}>
@@ -56,4 +68,5 @@ const styles = StyleSheet.create({
   description: { fontSize: 17, lineHeight: 24, marginTop: 12 },
   section: { fontSize: 20, fontWeight: '700', marginTop: 20 },
   ingredient: { fontSize: 16 },
+  error: { color: 'red', textAlign: 'center' },
 });

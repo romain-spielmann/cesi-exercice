@@ -12,9 +12,8 @@ type Sort = 'title' | 'minutes';
 export default function HomeScreen() {
   const settings = useSettings();
   const colors = useColors();
-  const [name] = useState(settings.name);
   const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState<Sort>('title');
 
   // On recharge la liste à chaque retour sur l'onglet, pour voir les recettes ajoutées.
@@ -40,7 +39,7 @@ export default function HomeScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={[styles.hello, { color: colors.text }]}>Bonjour {name} 👋</Text>
+      <Text style={[styles.hello, { color: colors.text }]}>Bonjour {settings.name} 👋</Text>
       <Text style={{ color: colors.muted }}>Qu’est-ce qu’on cuisine aujourd’hui ?</Text>
 
       <View style={styles.sortRow}>
@@ -60,9 +59,9 @@ export default function HomeScreen() {
         ))}
       </View>
 
-      {sorted.map((recipe, index) => (
+      {sorted.map((recipe) => (
         <RecipeCard
-          key={index}
+          key={recipe.id}
           recipe={recipe}
           onPress={() => router.push({ pathname: '/recipe/[id]', params: { id: recipe.id } })}
         />

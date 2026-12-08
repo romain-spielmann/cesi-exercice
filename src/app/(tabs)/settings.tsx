@@ -1,15 +1,15 @@
-import { useState } from 'react';
 import { StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { COLORS, useSettings, type Theme } from '@/context/settings';
+import { COLORS, useSettings } from '@/context/settings';
 
 export default function SettingsScreen() {
   const settings = useSettings();
-  const [theme, setTheme] = useState<Theme>(settings.theme);
+  const { theme, setTheme } = settings;
   const colors = COLORS[theme];
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <SafeAreaView edges={['top']} style={[styles.container, { backgroundColor: colors.background }]}>
       <Text style={[styles.title, { color: colors.text }]}>Réglages</Text>
 
       <View style={[styles.card, { backgroundColor: colors.card }]}>
@@ -31,7 +31,7 @@ export default function SettingsScreen() {
       </View>
 
       <Text style={[styles.version, { color: colors.muted }]}>Popote · version 1.0.0</Text>
-    </View>
+    </SafeAreaView>
   );
 }
 
